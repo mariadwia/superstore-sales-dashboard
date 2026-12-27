@@ -2,7 +2,7 @@
 
 Dashboard ini membantu pengguna membandingkan penjualan antarkategori, menemukan periode dengan penjualan tertinggi, dan melihat kontribusi setiap segmen pelanggan di Amerika Serikat selama 2015–2018.
 
-**Deployment Vercel** — [Buka dashboard](GANTI_DENGAN_URL_VERCEL)
+**Deployment Vercel** — [Buka dashboard](https://superstore-sales-dashboard-five.vercel.app/)
 
 ## Sumber dan cakupan data
 
