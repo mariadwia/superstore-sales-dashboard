@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menyiapkan data Superstore</title>
+<link rel="stylesheet" href="style.css">
+<main class="wrap" style="max-width:640px;padding-block:50px">
+  <section class="panel">
+    <h1>Siapkan data Superstore</h1>
+    <p>Halaman ini digunakan jika ingin membuat ulang data.js. Proses berjalan di browser perangkatmu.</p>
+    <ol style="line-height:1.9">
+      <li>Unduh <a href="https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting">Superstore Sales Dataset dari Kaggle</a> dan ekstrak ZIP.</li>
+      <li>Pilih train.csv asli. Biarkan format tanggal dan angka tetap seperti di Kaggle.</li>
+      <li>Simpan data.js hasil unduhan di folder proyek untuk mengganti versi sebelumnya. Muat ulang <a href="index.html">dashboard</a>.</li>
+    </ol>
+    <input type="file" accept=".csv" aria-label="Pilih train.csv" style="max-width:100%">
+    <p role="status"></p>
+  </section>
+</main>
+<script src="papaparse.min.js"></script>
+<script>
+// Simpan hanya kolom analisis. Ganti ID asli dengan nomor urut yang konsisten.
+function siapkan(csv) {
+  const hasil = Papa.parse(csv, {header:true, skipEmptyLines:'greedy'});
+  if (hasil.errors.length) throw Error('CSV tidak terbaca. Gunakan train.csv asli.');
+  const pesanan = new Map(), pelanggan = new Map();
+  function nomor(peta, id) {
+    if (!id) throw Error('ID kosong.');
+    if (!peta.has(id)) peta.set(id, peta.size + 1);
+    return peta.get(id);
+  }
+  const data = hasil.data.map((r,i) => {
+    const tanggal = r['Order Date'] || '';
+    if (!/^\d{2}\/(0[1-9]|1[0-2])\/201[5-8]$/.test(tanggal) ||
+        !r.Region || !r.Segment || !r.Category || !r['Sub-Category'] ||
+        !/^\d+(\.\d{1,4})?$/.test(r.Sales)) throw Error('Cek kolom pada baris ' + (i+2));
+    const [, bulan, tahun] = tanggal.split('/');
+    return JSON.stringify({
+      periode:tahun+'-'+bulan, wilayah:r.Region, segmen:r.Segment,
+      kategori:r.Category, sub:r['Sub-Category'],
+      pesanan:nomor(pesanan, r['Order ID']), pelanggan:nomor(pelanggan, r['Customer ID']),
+      nilai:Math.round(Number(r.Sales)*10000)
+    });
+  });
+  if (data.length !== 9800) throw Error('Contoh ini memakai versi Kaggle dengan 9.800 baris.');
+  return '// Dibuat dari train.csv dengan siapkan-data.html. Nilai dalam 1/10.000 USD.\nconst transaksi = [\n'+data.join(',\n')+'\n];\n';
+}
+document.querySelector('input').onchange = async function() {
+  if (!this.files.length) return;
+  const pesan = document.querySelector('[role=status]');
+  try {
+    const js = siapkan(await this.files[0].text());
+    const a = document.createElement('a');
+    a.download = 'data.js';
+    a.href = URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    pesan.textContent = 'Berhasil memproses 9.800 baris. Periksa folder unduhan.';
+  } catch(e) { pesan.textContent = e.message; }
+};
+</script>
+</html>

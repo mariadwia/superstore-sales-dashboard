@@ -1,0 +1,170 @@
+@font-face {
+  font-family: Jakarta;
+  src: url("jakarta.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ink:#132e30; --muted:#5b6e72; --teal:#007965; --edge:#dce5e4;
+  --forest:#0c3531; --mint:#abf4c7;
+}
+* {box-sizing:border-box}
+body {margin:0; background:#f4f7f7; color:var(--ink); font:500 14px/1.5 Jakarta,Arial,sans-serif}
+.wrap {width:min(1230px,92%); margin:auto}
+button, select {font:inherit; font-weight:650; cursor:pointer; color:inherit; border:0; padding:0; background:none}
+a {color:var(--teal); text-underline-offset:3px}
+button, label, .brand, .nav, .source, .heading, .intro, .filters, .switch, .metrics h2, .bottom, .ranks li {display:flex; align-items:center}
+button, .source {gap:8px; justify-content:center; transition:background .18s}
+:focus-visible {outline:3px solid #4198ed; outline-offset:3px}
+.symbols {position:absolute; width:0; height:0}
+svg:not(.brand svg, .mini svg, .symbols) {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
+h1,h2,p,ol,ul {margin:0}
+h1 {font-size:clamp(26px,2.4vw,34px); line-height:1.22; letter-spacing:-1.25px; font-weight:780}
+h2 {font-size:18px; line-height:1.4; letter-spacing:-.52px; font-weight:750}
+p,.bottom {font-size:13px; color:var(--muted)}
+p {margin-top:5px}
+header {background:var(--forest); color:white}
+.nav {height:70px; gap:28px}
+.brand {font-size:23px; font-weight:800; letter-spacing:-1.1px; gap:10px; margin-right:auto}
+.source {color:#e2f0ec; font-size:13px; font-weight:600; text-decoration:none; gap:4px}
+.source:hover {text-decoration:underline}
+.export {color:#0b3932; background:var(--mint); padding:11px 17px; font-size:13px; font-weight:750; border-radius:10px}
+.export:hover {background:#c9fcda}
+.intro,.heading,.bottom {justify-content:space-between; gap:10px}
+.intro {margin:27px 0 21px}
+.intro p {font-size:14px}
+.filters {gap:10px}
+label,.iconBtn {position:relative; border:1px solid #d6e0df; border-radius:10px; background:white; height:42px}
+.iconBtn {width:42px}
+.iconBtn:hover,label:hover {background:#eaf4f1}
+label svg {position:absolute; left:13px; pointer-events:none; color:#44615d}
+label svg:last-child {left:auto; right:11px; width:15px!important}
+select {appearance:none; height:100%; padding:0 36px 0 39px; font-size:13px; border-radius:10px}
+select.active {color:#00725b; background:#d9f5e9}
+.panel,dialog {border:1px solid var(--edge); border-radius:18px; background:white; padding:21px 23px; min-width:0; box-shadow:0 2px 4px #15392e03}
+.metrics,.charts {display:grid; gap:17px}
+.metrics {grid-template-columns:repeat(4,minmax(0,1fr))}
+.metrics article {position:relative; padding:18px 20px; isolation:isolate; overflow:hidden}
+.metrics h2 {gap:10px; font-size:13px; letter-spacing:-.14px; font-weight:650; color:#465c5f}
+.metrics i {display:grid; place-items:center; width:33px; height:33px; border-radius:10px; background:var(--tile); color:var(--line)}
+.money {--line:#007d68; --tile:#d1f6e6}
+.orders {--line:#4569d7; --tile:#e7edff}
+.clients {--line:#8952c1; --tile:#f3eaff}
+.avg {--line:#bc6310; --tile:#fff1d6}
+strong {display:inline-block; font-size:clamp(23px,2.05vw,29px); letter-spacing:-1.1px; line-height:1.25; margin-top:12px; font-weight:780}
+.mini {position:absolute; right:15px; bottom:15px; width:30%; max-width:94px; z-index:-1; color:var(--line)}
+.mini svg {width:100%; display:block}
+.charts {margin-top:17px; grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}
+.switch {padding:3px; gap:3px; border-radius:9px; background:#edf2f2}
+.switch button {font-size:12px; color:var(--muted); padding:6px 12px; border-radius:7px}
+.switch [aria-pressed=true] {background:white; color:#006a56; box-shadow:0 1px 4px #12352f1a}
+.switch button:hover {color:var(--teal)}
+#peak {margin-top:0}
+#peak b {color:var(--teal); font-weight:750}
+.plot,.bars,.pie {position:relative; min-width:0}
+.plot {height:211px; margin-top:16px}
+.bars {height:178px; margin-top:13px}
+.pieLayout {display:grid; grid-template-columns:minmax(0,1fr) 1.06fr; align-items:center; gap:22px; min-height:222px; margin-top:9px}
+.pie {height:202px}
+ol,ul {list-style:none; padding:0}
+#legend li {display:grid; grid-template-columns:auto 1fr auto; gap:3px 9px; align-items:center; font-size:13px; font-weight:650; padding:12px 0}
+#legend li + li {border-top:1px solid #ebeff0}
+#legend i {width:10px; height:10px; border-radius:50%}
+#legend small {grid-column:2/-1; color:var(--muted); font-size:12px; font-weight:500}
+#legend b,.ranks b {font-weight:760; font-variant-numeric:tabular-nums}
+.ranks button,.bottom button {color:var(--teal); font-size:12px; font-weight:750; gap:3px}
+.ranks button:hover,.bottom button:hover {text-decoration:underline}
+#semua svg {width:16px}
+.ranks ol {margin-top:10px}
+.ranks li {gap:12px; padding:6px 0; font-size:13px; font-weight:600}
+.ranks li + li {border-top:1px solid #edf1f1}
+.ranks i {font-size:11px; font-style:normal; display:grid; place-items:center; width:23px; height:23px; background:#f1f5f5; color:#506766; border-radius:7px; font-weight:750}
+.ranks li:first-child i {background:#d4f7e6; color:#036853}
+.ranks b {margin-left:auto}
+.bottom {padding:17px 2px 25px; font-size:12px; flex-wrap:wrap}
+.bottom button {gap:8px; font-size:13px}
+.mobileSource {display:none}
+dialog {width:min(790px,94%); color:var(--ink); padding:22px; max-height:90dvh}
+dialog::backdrop {background:#03211ecd; backdrop-filter:blur(3px)}
+body:has(dialog[open]) {overflow:hidden}
+.scroll {overflow:auto; max-height:60vh; margin-top:18px}
+table {width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+th,td {padding:10px; text-align:right; border-bottom:1px solid var(--edge); white-space:nowrap}
+th:first-child, td:first-child {text-align:left}
+thead {position:sticky; top:0; background:#ebf5f2}
+tbody tr:hover {background:#f2faf7}
+/* Layar tablet dan ponsel */
+@media(max-width:1150px) {
+  .wrap {width:94%}
+  .charts {grid-template-columns:1.3fr 1fr}
+  .metrics,.charts {gap:12px}
+  .charts {margin-top:12px}
+  .panel,.metrics article {padding:16px}
+  .mini {width:25%; right:11px}
+  .pieLayout {gap:13px}
+  .metrics h2 {font-size:12px;gap:7px}
+}
+@media(max-width:980px) {
+  .metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .charts {grid-template-columns:1fr 1fr}
+  .trend,.segments {grid-column:1/-1}
+  .segments {grid-row:3}
+  .pieLayout {max-width:530px; margin:auto; gap:40px}
+  .filters {gap:6px}
+  h2 {font-size:17px}
+  .intro p {font-size:12px}
+}
+@media(max-width:760px) {
+  .intro {align-items:flex-start; flex-direction:column; margin:20px 0 14px; gap:16px}
+  .charts {grid-template-columns:1fr}
+  .wrap {width:92%}
+  .filters {width:100%}
+  .filters label {flex:1}
+  select {width:100%}
+  .metrics h2 {font-size:13px}
+  .nav {height:62px; gap:12px}
+  .segments {grid-row:auto}
+  .source {display:none}
+  .mobileSource {display:inline}
+  .bottom span {order:3; width:100%}
+  .brand {font-size:20px; gap:7px}
+  .brand svg {width:28px}
+  .export {padding:9px 12px; font-size:12px}
+  .mini {width:26%}
+  .money .mini {display:none}
+}
+@media(max-width:520px) {
+  .filters label {min-width:0}
+  .filters label:nth-child(2) {flex:1.1}
+  label svg {left:9px; width:15px!important}
+  label svg:last-child {right:7px; width:13px!important}
+  select {padding:0 22px 0 30px; font-size:12px}
+  label,.iconBtn {height:38px}
+  .iconBtn {width:36px}
+  .metrics article {padding:12px}
+  .metrics h2 {font-size:11.5px; gap:6px; line-height:1.35; min-height:30px}
+  .metrics i {width:25px; height:25px; border-radius:8px; flex-shrink:0}
+  .metrics i svg {width:15px; height:15px}
+  strong {font-size:clamp(18px,5.2vw,23px); margin-top:6px; letter-spacing:-.75px}
+  .mini {bottom:12px; width:29%}
+  .avg .mini {display:none}
+  .panel {border-radius:15px}
+  .trend .heading {align-items:flex-start; flex-direction:column; gap:9px}
+  #peak {margin-top:9px}
+  p {font-size:12px}
+  .plot {height:185px; margin-top:13px}
+  .pieLayout {gap:13px; min-height:160px; margin-top:10px}
+  .pie {height:160px}
+  #legend li {font-size:11px; gap:2px 5px; padding:9px 0}
+  #legend small {font-size:11px}
+  .bars {height:157px}
+  .ranks h2 {font-size:16px}
+  #semua {font-size:11px}
+}
+@media(max-width:374px) {
+  .filters label svg:first-child {display:none}
+  select {padding-left:8px}
+  .metrics h2 {font-size:11px}
+  .pieLayout {grid-template-columns:1fr; gap:3px}
+  .ranks .heading {align-items:flex-start; flex-direction:column}
+}
